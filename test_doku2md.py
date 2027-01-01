@@ -77,6 +77,12 @@ class TestDokuwikiToMarkdown(unittest.TestCase):
         self.assertEqual('```shell\ncode text\n```\n', self.dtm._dokuwiki_to_markdown('<file>code text\n</file>', 'shell', False))
         self.assertEqual('```shell\ncode text\n```\n', self.dtm._dokuwiki_to_markdown('\n<file>code text\n</file>', 'shell', False))
 
+    def test_code_block_containing_markdown_fences(self):
+        for tag in ('code', 'file'):
+            source = f'<{tag}>\n```python\npass\n```\nmore text\n</{tag}>'
+            expected = '````markdown\n```python\npass\n```\nmore text\n````\n'
+            self.assertEqual(expected, self.dtm._dokuwiki_to_markdown(source, 'markdown', False))
+
     def test_code_blocks_no_transformation(self):
         # Test that content inside code blocks is not transformed
         # Lists should not be converted

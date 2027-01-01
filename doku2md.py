@@ -138,7 +138,10 @@ class DokuWiki2MarkDown:
             lang_type = '' if lang is None else lang
             code_content = match.group(1)
             placeholder = f'##CODEBLOCK#PLACEHOLDER#{counter[0]}##'
-            codeblocks.append(f'\n\n```{lang_type}\n{code_content}\n```\n')
+            # A fence inside the example must not close its enclosing block.
+            longest = max((len(run) for run in re.findall(r'`+', code_content)), default=0)
+            fence = '`' * max(3, longest + 1)
+            codeblocks.append(f'\n\n{fence}{lang_type}\n{code_content}\n{fence}\n')
             counter[0] += 1
             return placeholder
 
