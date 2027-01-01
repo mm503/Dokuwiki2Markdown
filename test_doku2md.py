@@ -51,6 +51,11 @@ class TestDokuwikiToMarkdown(unittest.TestCase):
         self.assertEqual('[For Test Subpage Click Here!](playground/playground/testsubpage)\n', self.dtm._dokuwiki_to_markdown('[[playground:playground:testsubpage|For Test Subpage Click Here!]]', None, None))
         self.assertEqual('[some:namespaces](some/namespaces)\n', self.dtm._dokuwiki_to_markdown('[[some:namespaces]]', None, None))
 
+    def test_heading_at_end_of_file(self):
+        source = 'Paragraph\n===== Last section ====='
+        self.assertEqual('Paragraph\n## Last section\n',
+                         self.dtm._dokuwiki_to_markdown(source, None, False))
+
     def test_headers(self):
         self.assertEqual('# Headline L1\n\n', self.dtm._tr_headers('====== Headline L1 ======\n'))
         self.assertEqual('# Headline L1\n\n', self.dtm._tr_headers('====== Headline L1 ======\n\n'))

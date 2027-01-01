@@ -125,7 +125,7 @@ class DokuWiki2MarkDown:
     @staticmethod
     def _tr_headers(text: str) -> str:
         for i in range(6, 1, -1):
-            text = re.sub(rf" *{'=' * i} *(.*?) *{'=' * i} *\s+", rf"{'#' * (7 - i)} \1\n\n", text)
+            text = re.sub(rf" *{'=' * i} *(.*?) *{'=' * i} *(?:\s+|\Z)", rf"{'#' * (7 - i)} \1\n\n", text)
         return text
 
     @staticmethod
